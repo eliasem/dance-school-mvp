@@ -1,0 +1,30 @@
+{
+  "name": "invenco-dance-schedule",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.ts",
+  "scripts": {
+    "dev": "serverless offline",
+    "migration:run": "npx tsx ./scripts/run.ts",
+    "cron:create-class-sessions": "npx tsx ./scripts/cron/create-class-schedule.ts",
+    "invoke:local": "sls invoke local -f handler",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.585.0",
+    "@aws-sdk/lib-dynamodb": "^3.585.0",
+    "serverless": "^4.23.0",
+    "serverless-http": "^3.2.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "date-fns": "^4.1.0",
+    "serverless-offline": "^14.4.0",
+    "typescript": "^5.9.3"
+  }
+}

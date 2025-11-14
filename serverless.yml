@@ -1,0 +1,43 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: eliasem
+# "service" is the name of this project. This will also be added to your AWS resource names.
+service: invenco-dance-schedule
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+
+functions:
+  getClasses:
+    handler: src/class/controller/getClasses.handler
+    events:
+      - httpApi: 
+          path: /classes
+          method: get
+  getClassById:
+    handler: src/class/controller/getClassById.handler
+    events:
+      - httpApi: 
+          path: /classes/{classId}
+          method: get
+  getClassSchedule:
+    handler: src/classSchedule/controller/getClassSchedule.handler
+    events:
+      - httpApi: 
+          path: /classSchedule
+          method: get
+  getClassScheduleById:
+    handler: src/classSchedule/controller/getClassScheduleById.handler
+    events:
+      - httpApi: 
+          path: /classSchedule/{classScheduleId}
+          method: get
+  enrol:
+    handler: src/enrolment/controller/createEnrolment.handler
+    events:
+      - httpApi: 
+          path: /classSchedule/{classScheduleId}/enrol
+          method: post
+
+plugins:
+  - serverless-offline
